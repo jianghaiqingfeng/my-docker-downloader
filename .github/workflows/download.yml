@@ -1,0 +1,16 @@
+name: Download Docker Image
+on:
+  workflow_dispatch: # 允许手动点击触发
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save Image
+        run: |
+          docker pull ghcr.io/senshinya/moontv:latest
+          docker save -o moontv.tar ghcr.io/senshinya/moontv:latest
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: moontv-image
+          path: moontv.tar
