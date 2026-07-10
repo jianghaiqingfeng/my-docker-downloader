@@ -7,10 +7,11 @@ jobs:
     steps:
       - name: Pull and Save Image
         run: |
-          docker pull ghcr.io/senshinya/moontv:latest
-          docker save -o moontv.tar ghcr.io/senshinya/moontv:latest
+          # 更改为全新升级后的 LunaTV 官方最新镜像
+          docker pull ghcr.io/moontechlab/lunatv:latest
+          docker save -o lunatv.tar ghcr.io/moontechlab/lunatv:latest
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: moontv-image
-          path: moontv.tar
+          name: lunatv-image
+          path: lunatv.tar
